@@ -1,0 +1,29 @@
+body {
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #dff6ff, #ffe6f2);
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #3156a3;
+    font-size: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px auto;
+    border-radius: 18px;
+    max-width: 350px;
+    box-shadow: 0 4px 10px #ccc;
+}
+
+button {
+    background: #ff9800;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 17px;
+  }
