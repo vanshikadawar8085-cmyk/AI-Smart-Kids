@@ -5,52 +5,104 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Smart Kids - Mahi Dawar</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;font-family:Arial,sans-serif;
+ margin:0;
+ font-family:Arial,sans-serif;
  background:linear-gradient(135deg,#d9f4ff,#f5e4ff);
- color:#24345c;text-align:center;
+ color:#24345c;
+ text-align:center;
 }
-header{padding:22px 12px}
-h1{color:#3156a3;margin:5px}
+
+header{
+ padding:25px 12px;
+}
+
+h1{
+ color:#3156a3;
+ margin:5px;
+}
+
 .card{
- background:white;border-radius:22px;
- padding:20px;margin:15px auto;
- max-width:450px;width:92%;
+ background:white;
+ border-radius:22px;
+ padding:20px;
+ margin:16px auto;
+ max-width:450px;
+ width:92%;
  box-shadow:0 7px 22px #7899b544;
 }
+
 .teacher-img{
- width:100%;max-width:340px;
+ width:100%;
+ max-width:340px;
  border-radius:20px;
  box-shadow:0 8px 22px #6688aa55;
 }
+
 button{
- border:0;border-radius:13px;
- padding:13px 17px;margin:5px;
- font-size:16px;color:white;
- background:#5278e8;cursor:pointer;
+ border:0;
+ border-radius:13px;
+ padding:13px 17px;
+ margin:5px;
+ font-size:16px;
+ color:white;
+ background:#5278e8;
+ cursor:pointer;
 }
-button:active{transform:scale(.96)}
+
+button:active{
+ transform:scale(.96);
+}
+
 .grid{
- display:grid;grid-template-columns:1fr 1fr;gap:10px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
 }
+
 .tile{
- padding:20px 5px;border-radius:15px;
- color:#30416a;background:#eef4ff;font-weight:bold;
+ padding:20px 5px;
+ border-radius:15px;
+ color:#30416a;
+ background:#eef4ff;
+ font-weight:bold;
 }
-.tile span{display:block;font-size:30px;margin-bottom:8px}
+
+.tile span{
+ display:block;
+ font-size:30px;
+ margin-bottom:8px;
+}
+
 input{
- padding:13px;border:2px solid #c9d9ff;
- border-radius:12px;width:100%;font-size:16px;
+ padding:13px;
+ border:2px solid #c9d9ff;
+ border-radius:12px;
+ width:100%;
+ font-size:16px;
  margin:8px 0;
 }
+
 #answer,#result,#lesson{
- color:#3156a3;font-weight:bold;
+ color:#3156a3;
+ font-weight:bold;
 }
-footer{padding:25px}
+
+footer{
+ padding:25px;
+}
+
+@media(max-width:350px){
+ .card{padding:14px}
+ button{font-size:14px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -58,105 +110,133 @@ footer{padding:25px}
 <p>खेलो, सीखो और आगे बढ़ो!</p>
 </header>
 
+<!-- MAHI TEACHER -->
 <div class="card">
+
 <img class="teacher-img"
 src="mahi-dawar.png"
 alt="माही डावर AI टीचर">
+
 <h2>नमस्ते! मैं माही डावर हूँ ❤️</h2>
+
 <p>आपकी प्यारी AI टीचर। चलिए कुछ नया सीखते हैं!</p>
+
 <button onclick="speak('नमस्ते बच्चों! मैं माही डावर हूँ।')">
 🔊 माही से मिलें
 </button>
+
 </div>
 
+<!-- LEARNING -->
 <div class="card">
+
 <h2>📚 पढ़ाई की दुनिया</h2>
+
 <div class="grid">
-<button class="tile" onclick="show('हिंदी सीखें')"><span>अ</span>हिंदी</button>
-<button class="tile" onclick="show('English Learning')"><span>ABC</span>अंग्रेज़ी</button>
-<button class="tile" onclick="show('गणित सीखें')"><span>🔢</span>गणित</button>
-<button class="tile" onclick="show('विज्ञान सीखें')"><span>🔬</span>विज्ञान</button>
-<button class="tile" onclick="show('रंग पहचानें')"><span>🎨</span>रंग</button>
-<button class="tile" onclick="show('जानवर पहचानें')"><span>🐘</span>जानवर</button>
+
+<button class="tile" onclick="show('हिंदी सीखें')">
+<span>अ</span>हिंदी
+</button>
+
+<button class="tile" onclick="show('English Learning')">
+<span>ABC</span>अंग्रेज़ी
+</button>
+
+<button class="tile" onclick="show('गणित सीखें')">
+<span>🔢</span>गणित
+</button>
+
+<button class="tile" onclick="show('विज्ञान सीखें')">
+<span>🔬</span>विज्ञान
+</button>
+
+<button class="tile" onclick="show('रंग पहचानें')">
+<span>🎨</span>रंग
+</button>
+
+<button class="tile" onclick="show('जानवर पहचानें')">
+<span>🐘</span>जानवर
+</button>
+
 </div>
+
 <p id="lesson">अपना पसंदीदा विषय चुनें।</p>
+
 </div>
 
+<!-- COLOR GAME -->
 <div class="card">
+
 <h2>🎨 रंग पहचानें</h2>
+
 <p>लाल रंग कौन सा है?</p>
-<button style="background:red" onclick="color('सही जवाब! शाबाश!')">लाल</button>
-<button style="background:#d4a900" onclick="color('फिर कोशिश करो!')">पीला</button>
-<button style="background:blue" onclick="color('फिर कोशिश करो!')">नीला</button>
-<button style="background:green" onclick="color('फिर कोशिश करो!')">हरा</button>
+
+<button style="background:red"
+onclick="color('सही जवाब! शाबाश!')">
+लाल
+</button>
+
+<button style="background:#d4a900"
+onclick="color('फिर कोशिश करो!')">
+पीला
+</button>
+
+<button style="background:blue"
+onclick="color('फिर कोशिश करो!')">
+नीला
+</button>
+
+<button style="background:green"
+onclick="color('फिर कोशिश करो!')">
+हरा
+</button>
+
 <p id="result"></p>
+
 </div>
 
+<!-- AI TEACHER CHAT -->
 <div class="card">
+
 <h2>🤖 माही से सवाल पूछें</h2>
+
 <p>अपना सवाल लिखें:</p>
-<input id="question" placeholder="माही, मेरा सवाल...">
-<button onclick="ask()">पूछें</button>
-<button onclick="listen()">🎤 बोलकर पूछें</button>
-<p id="answer">माही आपकी बात सुनने के लिए तैयार है।</p>
+
+<input
+id="question"
+type="text"
+placeholder="माही, मेरा सवाल..."
+>
+
+<button onclick="ask()">
+पूछें
+</button>
+
+<button onclick="listen()">
+🎤 बोलकर पूछें
+</button>
+
+<p id="answer">
+माही आपकी बात सुनने के लिए तैयार है।
+</p>
+
 </div>
 
+<!-- REWARDS -->
 <div class="card">
+
 <h2>🏆 मेरी उपलब्धियाँ</h2>
+
 <p>⭐ सीखते रहो और आगे बढ़ो!</p>
+
 </div>
 
-<footer>❤️ AI Smart Kids | आपकी दोस्त माही डावर</footer>
+<footer>
+❤️ AI Smart Kids | आपकी दोस्त माही डावर
+</footer>
 
-<script>
-function speak(text){
- if('speechSynthesis' in window){
-  let msg=new SpeechSynthesisUtterance(text);
-  msg.lang='hi-IN';
-  speechSynthesis.speak(msg);
- }else{alert(text)}
-}
+<!-- CONNECT JAVASCRIPT -->
+<script src="script.js"></script>
 
-function show(text){
- document.getElementById('lesson').innerText=
- text+' की कक्षा जल्द शुरू होगी!';
-}
-
-function color(text){
- document.getElementById('result').innerText=text;
- speak(text);
-}
-
-function ask(){
- let q=document.getElementById('question').value.trim();
- if(!q){
-  alert('पहले अपना सवाल लिखिए।');
-  return;
- }
- document.getElementById('answer').innerText=
- 'बहुत अच्छा सवाल! असली AI टीचर सेवा जुड़ने पर माही इसका जवाब दे पाएगी।';
-}
-
-function listen(){
- const Recognition=window.SpeechRecognition ||
- window.webkitSpeechRecognition;
- if(!Recognition){
-  document.getElementById('answer').innerText=
-  'आपके ब्राउज़र में आवाज़ पहचानने की सुविधा उपलब्ध नहीं है।';
-  return;
- }
- const rec=new Recognition();
- rec.lang='hi-IN';
- rec.onresult=function(event){
-  document.getElementById('question').value=
-  event.results[0][0].transcript;
- };
- rec.onerror=function(){
-  document.getElementById('answer').innerText=
-  'आवाज़ सुनाई नहीं दी। कृपया दोबारा कोशिश करें।';
- };
- rec.start();
-}
-</script>
 </body>
 </html>
