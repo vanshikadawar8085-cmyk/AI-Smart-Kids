@@ -10,7 +10,7 @@ body {
   font-family: Arial, sans-serif;
   background: #eaf6ff;
   text-align: center;
-  padding: 20px;
+  padding: 15px;
 }
 h1 { color: #3156a3; }
 .card {
@@ -21,36 +21,59 @@ h1 { color: #3156a3; }
   max-width: 350px;
 }
 button {
-  background: #ff9800;
-  color: white;
   border: none;
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-size: 17px;
+  padding: 14px 20px;
+  margin: 7px;
+  border-radius: 12px;
+  font-size: 18px;
+  color: white;
 }
+.orange { background: #ff9800; }
+.red { background: red; }
+.yellow { background: #e6b800; }
+.blue { background: blue; }
+.green { background: green; }
+#result { font-size: 20px; font-weight: bold; }
 </style>
 </head>
 <body>
+
 <h1>🌟 AI Smart Kids 🌟</h1>
 <p>खेलो, सीखो और आगे बढ़ो!</p>
 
 <div class="card">
 <h2>📚 पढ़ाई सीखें</h2>
 <p>आज कुछ नया सीखते हैं।</p>
-<button onclick="alert('शाबाश! आप बहुत अच्छे हैं!')">शुरू करें</button>
+<button class="orange" onclick="alert('शाबाश! आप बहुत अच्छे हैं!')">शुरू करें</button>
 </div>
 
 <div class="card">
 <h2>🔢 गणित सीखें</h2>
 <p>2 + 2 = ?</p>
-<button onclick="alert('बिल्कुल सही! जवाब 4 है।')">जवाब देखें</button>
+<button class="orange" onclick="alert('बिल्कुल सही! जवाब 4 है।')">जवाब देखें</button>
 </div>
 
 <div class="card">
 <h2>🎨 रंग पहचानें</h2>
-<p>लाल, पीला, नीला और हरा।</p>
-<button onclick="alert('शाबाश! आपने रंग पहचान लिया!')">रंग पहचानें</button>
+<p>नीचे लाल रंग चुनिए।</p>
+<button class="red" onclick="check('लाल')">लाल</button>
+<button class="yellow" onclick="check('पीला')">पीला</button>
+<button class="blue" onclick="check('नीला')">नीला</button>
+<button class="green" onclick="check('हरा')">हरा</button>
+<p id="result"></p>
 </div>
+
+<script>
+function check(color) {
+  if (color === 'लाल') {
+    document.getElementById('result').innerHTML =
+    '🎉 बिल्कुल सही! शाबाश!';
+  } else {
+    document.getElementById('result').innerHTML =
+    '😊 फिर से कोशिश करो!';
+  }
+}
+</script>
 
 </body>
 </html>
