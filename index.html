@@ -3,77 +3,135 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Smart Kids</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Smart Kids - Mahi Dawar</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #eaf6ff;
-  text-align: center;
-  padding: 15px;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#d9f4ff,#f5e4ff);
+ color:#24345c;text-align:center;
 }
-h1 { color: #3156a3; }
-.card {
-  background: white;
-  padding: 20px;
-  margin: 15px auto;
-  border-radius: 15px;
-  max-width: 350px;
+header{padding:22px 12px}
+h1{color:#3156a3;margin:5px}
+.robot{
+ width:170px;height:190px;margin:15px auto;
+ background:linear-gradient(145deg,#fff,#a9e5ff);
+ border:5px solid #65b8ef;border-radius:48% 48% 40% 40%;
+ box-shadow:0 12px 25px #669bc966;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ animation:float 3s infinite ease-in-out;
 }
-button {
-  border: none;
-  padding: 14px 20px;
-  margin: 7px;
-  border-radius: 12px;
-  font-size: 18px;
-  color: white;
+.face{font-size:85px}
+.robot small{font-weight:bold;color:#3156a3}
+@keyframes float{50%{transform:translateY(-10px)}}
+.card{
+ background:white;border-radius:20px;
+ padding:18px;margin:14px auto;
+ max-width:430px;width:92%;
+ box-shadow:0 5px 18px #7899b533;
 }
-.orange { background: #ff9800; }
-.red { background: red; }
-.yellow { background: #e6b800; }
-.blue { background: blue; }
-.green { background: green; }
-#result { font-size: 20px; font-weight: bold; }
+button{
+ border:0;border-radius:13px;padding:13px 17px;
+ margin:5px;font-size:16px;color:white;
+ background:#5278e8;cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+.tile{
+ padding:20px 5px;border-radius:15px;
+ color:#30416a;background:#eef4ff;font-weight:bold;
+}
+.tile span{display:block;font-size:30px;margin-bottom:8px}
+input{
+ padding:13px;border:2px solid #c9d9ff;
+ border-radius:12px;width:65%;font-size:16px
+}
+#answer{color:#3156a3;font-weight:bold}
+footer{padding:25px}
 </style>
 </head>
 <body>
 
-<h1>🌟 AI Smart Kids 🌟</h1>
+<header>
+<h1>🌟 AI SMART KIDS 🌟</h1>
 <p>खेलो, सीखो और आगे बढ़ो!</p>
+</header>
 
 <div class="card">
-<h2>📚 पढ़ाई सीखें</h2>
-<p>आज कुछ नया सीखते हैं।</p>
-<button class="orange" onclick="alert('शाबाश! आप बहुत अच्छे हैं!')">शुरू करें</button>
+<div class="robot">
+<div class="face">👩🏻‍🏫</div>
+<small>MAHI DAWAR</small>
+</div>
+<h2>नमस्ते! मैं माही डावर हूँ ❤️</h2>
+<p>आपकी प्यारी AI टीचर। चलिए कुछ नया सीखते हैं!</p>
+<button onclick="speak('नमस्ते बच्चों! मैं माही डावर हूँ।')">
+🔊 माही से मिलें
+</button>
 </div>
 
 <div class="card">
-<h2>🔢 गणित सीखें</h2>
-<p>2 + 2 = ?</p>
-<button class="orange" onclick="alert('बिल्कुल सही! जवाब 4 है।')">जवाब देखें</button>
+<h2>📚 पढ़ाई की दुनिया</h2>
+<div class="grid">
+<button class="tile" onclick="show('हिंदी सीखें')"><span>अ</span>हिंदी</button>
+<button class="tile" onclick="show('English Learning')"><span>ABC</span>अंग्रेज़ी</button>
+<button class="tile" onclick="show('गणित सीखें')"><span>🔢</span>गणित</button>
+<button class="tile" onclick="show('विज्ञान सीखें')"><span>🔬</span>विज्ञान</button>
+<button class="tile" onclick="show('रंग पहचानें')"><span>🎨</span>रंग</button>
+<button class="tile" onclick="show('जानवर पहचानें')"><span>🐘</span>जानवर</button>
+</div>
+<p id="lesson">अपना पसंदीदा विषय चुनें।</p>
 </div>
 
 <div class="card">
 <h2>🎨 रंग पहचानें</h2>
-<p>नीचे लाल रंग चुनिए।</p>
-<button class="red" onclick="check('लाल')">लाल</button>
-<button class="yellow" onclick="check('पीला')">पीला</button>
-<button class="blue" onclick="check('नीला')">नीला</button>
-<button class="green" onclick="check('हरा')">हरा</button>
+<p>लाल रंग कौन सा है?</p>
+<button style="background:red" onclick="color('सही जवाब! शाबाश!')">लाल</button>
+<button style="background:#e4bb00" onclick="color('फिर कोशिश करो!')">पीला</button>
+<button style="background:blue" onclick="color('फिर कोशिश करो!')">नीला</button>
+<button style="background:green" onclick="color('फिर कोशिश करो!')">हरा</button>
 <p id="result"></p>
 </div>
 
+<div class="card">
+<h2>🤖 माही से सवाल पूछें</h2>
+<p>अपना सवाल लिखें:</p>
+<input id="question" placeholder="माही, मेरा सवाल...">
+<button onclick="ask()">पूछें</button>
+<p id="answer">माही आपकी बात सुनने के लिए तैयार है।</p>
+</div>
+
+<div class="card">
+<h2>🏆 मेरी उपलब्धियाँ</h2>
+<p>⭐ सीखते रहो और आगे बढ़ो!</p>
+</div>
+
+<footer>❤️ AI Smart Kids | आपकी दोस्त माही डावर</footer>
+
 <script>
-function check(color) {
-  if (color === 'लाल') {
-    document.getElementById('result').innerHTML =
-    '🎉 बिल्कुल सही! शाबाश!';
-  } else {
-    document.getElementById('result').innerHTML =
-    '😊 फिर से कोशिश करो!';
-  }
+function speak(text){
+ if('speechSynthesis' in window){
+  let msg=new SpeechSynthesisUtterance(text);
+  msg.lang='hi-IN';
+  speechSynthesis.speak(msg);
+ }else{alert(text)}
+}
+function show(text){
+ document.getElementById('lesson').innerText=text+' की कक्षा जल्द शुरू होगी!';
+}
+function color(text){
+ document.getElementById('result').innerText=text;
+ speak(text);
+}
+function ask(){
+ let q=document.getElementById('question').value.trim();
+ if(!q){alert('पहले अपना सवाल लिखिए।');return;}
+ document.getElementById('answer').innerText=
+ 'बहुत अच्छा सवाल! माही की असली AI सेवा जोड़ने के बाद इसका जवाब मिलेगा।';
 }
 </script>
-
 </body>
 </html>
