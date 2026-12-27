@@ -14,32 +14,26 @@ body{
 }
 header{padding:22px 12px}
 h1{color:#3156a3;margin:5px}
-.robot{
- width:170px;height:190px;margin:15px auto;
- background:linear-gradient(145deg,#fff,#a9e5ff);
- border:5px solid #65b8ef;border-radius:48% 48% 40% 40%;
- box-shadow:0 12px 25px #669bc966;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- animation:float 3s infinite ease-in-out;
-}
-.face{font-size:85px}
-.robot small{font-weight:bold;color:#3156a3}
-@keyframes float{50%{transform:translateY(-10px)}}
 .card{
- background:white;border-radius:20px;
- padding:18px;margin:14px auto;
- max-width:430px;width:92%;
- box-shadow:0 5px 18px #7899b533;
+ background:white;border-radius:22px;
+ padding:20px;margin:15px auto;
+ max-width:450px;width:92%;
+ box-shadow:0 7px 22px #7899b544;
+}
+.teacher-img{
+ width:100%;max-width:340px;
+ border-radius:20px;
+ box-shadow:0 8px 22px #6688aa55;
 }
 button{
- border:0;border-radius:13px;padding:13px 17px;
- margin:5px;font-size:16px;color:white;
+ border:0;border-radius:13px;
+ padding:13px 17px;margin:5px;
+ font-size:16px;color:white;
  background:#5278e8;cursor:pointer;
 }
 button:active{transform:scale(.96)}
 .grid{
- display:grid;grid-template-columns:1fr 1fr;gap:10px
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
 }
 .tile{
  padding:20px 5px;border-radius:15px;
@@ -48,9 +42,12 @@ button:active{transform:scale(.96)}
 .tile span{display:block;font-size:30px;margin-bottom:8px}
 input{
  padding:13px;border:2px solid #c9d9ff;
- border-radius:12px;width:65%;font-size:16px
+ border-radius:12px;width:100%;font-size:16px;
+ margin:8px 0;
 }
-#answer{color:#3156a3;font-weight:bold}
+#answer,#result,#lesson{
+ color:#3156a3;font-weight:bold;
+}
 footer{padding:25px}
 </style>
 </head>
@@ -62,10 +59,9 @@ footer{padding:25px}
 </header>
 
 <div class="card">
-<div class="robot">
-<div class="face">👩🏻‍🏫</div>
-<small>MAHI DAWAR</small>
-</div>
+<img class="teacher-img"
+src="mahi-dawar.png"
+alt="माही डावर AI टीचर">
 <h2>नमस्ते! मैं माही डावर हूँ ❤️</h2>
 <p>आपकी प्यारी AI टीचर। चलिए कुछ नया सीखते हैं!</p>
 <button onclick="speak('नमस्ते बच्चों! मैं माही डावर हूँ।')">
@@ -90,7 +86,7 @@ footer{padding:25px}
 <h2>🎨 रंग पहचानें</h2>
 <p>लाल रंग कौन सा है?</p>
 <button style="background:red" onclick="color('सही जवाब! शाबाश!')">लाल</button>
-<button style="background:#e4bb00" onclick="color('फिर कोशिश करो!')">पीला</button>
+<button style="background:#d4a900" onclick="color('फिर कोशिश करो!')">पीला</button>
 <button style="background:blue" onclick="color('फिर कोशिश करो!')">नीला</button>
 <button style="background:green" onclick="color('फिर कोशिश करो!')">हरा</button>
 <p id="result"></p>
@@ -101,6 +97,7 @@ footer{padding:25px}
 <p>अपना सवाल लिखें:</p>
 <input id="question" placeholder="माही, मेरा सवाल...">
 <button onclick="ask()">पूछें</button>
+<button onclick="listen()">🎤 बोलकर पूछें</button>
 <p id="answer">माही आपकी बात सुनने के लिए तैयार है।</p>
 </div>
 
@@ -119,18 +116,46 @@ function speak(text){
   speechSynthesis.speak(msg);
  }else{alert(text)}
 }
+
 function show(text){
- document.getElementById('lesson').innerText=text+' की कक्षा जल्द शुरू होगी!';
+ document.getElementById('lesson').innerText=
+ text+' की कक्षा जल्द शुरू होगी!';
 }
+
 function color(text){
  document.getElementById('result').innerText=text;
  speak(text);
 }
+
 function ask(){
  let q=document.getElementById('question').value.trim();
- if(!q){alert('पहले अपना सवाल लिखिए।');return;}
+ if(!q){
+  alert('पहले अपना सवाल लिखिए।');
+  return;
+ }
  document.getElementById('answer').innerText=
- 'बहुत अच्छा सवाल! माही की असली AI सेवा जोड़ने के बाद इसका जवाब मिलेगा।';
+ 'बहुत अच्छा सवाल! असली AI टीचर सेवा जुड़ने पर माही इसका जवाब दे पाएगी।';
+}
+
+function listen(){
+ const Recognition=window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+ if(!Recognition){
+  document.getElementById('answer').innerText=
+  'आपके ब्राउज़र में आवाज़ पहचानने की सुविधा उपलब्ध नहीं है।';
+  return;
+ }
+ const rec=new Recognition();
+ rec.lang='hi-IN';
+ rec.onresult=function(event){
+  document.getElementById('question').value=
+  event.results[0][0].transcript;
+ };
+ rec.onerror=function(){
+  document.getElementById('answer').innerText=
+  'आवाज़ सुनाई नहीं दी। कृपया दोबारा कोशिश करें।';
+ };
+ rec.start();
 }
 </script>
 </body>
